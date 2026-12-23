@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { games } from './data.js'
 import { routines, nextReset } from './routines.js'
+import { manual } from './manual.js'
+import SyncButtons from './SyncButtons.jsx'
 
 function useNow() {
   const [now, setNow] = useState(Date.now())
@@ -237,13 +239,14 @@ function App() {
     // Для игр без регулярных дел пока остаются примеры из data.js
     const fallback = routines[game.id] ? [] : game.events
 
-    return [...regular, ...(loaded[game.id] ?? fallback)]
+    return [...regular, ...(manual[game.id] ?? []), ...(loaded[game.id] ?? fallback)]
       .filter((event) => !(event.startsAt > now) && new Date(event.endsAt) > now)
       .sort((a, b) => new Date(a.endsAt) - new Date(b.endsAt))
   }
 
   return (
     <main>
+      <SyncButtons />
       <header>
         <h1>Game Dashboard</h1>
         <p className="muted">Silver Palace и значения ресурсов пока примеры</p>
