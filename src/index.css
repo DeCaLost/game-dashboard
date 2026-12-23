@@ -149,3 +149,11 @@ li.done .event-name {
   background: var(--game);
   color: var(--bg);
 }
+.amount button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
