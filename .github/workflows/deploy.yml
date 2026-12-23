@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *' # каждые 6 часов
 
 permissions:
   contents: read
@@ -30,6 +32,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Fetch events
+        run: node scripts/fetch-events.mjs
 
       - name: Build
         run: npm run build

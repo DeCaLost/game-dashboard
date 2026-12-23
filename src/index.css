@@ -88,3 +88,64 @@ progress { width: 100%; height: 6px; accent-color: var(--game); margin: 4px 0 8p
   width: 30px;
   cursor: pointer;
 }
+li {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+li.done .event-name,
+li.done .event-image {
+  opacity: 0.4;
+}
+
+li.done .event-name {
+  text-decoration: line-through;
+}
+
+.event-name { flex: 1; }
+
+.event-image {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.action {
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.action[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--game);
+}
+
+.show-hidden { margin-top: 8px; }
+.resources .panel { position: relative; }
+
+.daily {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+}
+
+.daily[aria-pressed='true'] {
+  border-color: var(--game);
+  background: var(--game);
+  color: var(--bg);
+}

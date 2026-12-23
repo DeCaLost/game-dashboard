@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { games } from './data.js'
+import { routines, nextReset } from './routines.js'
 
 function useNow() {
   const [now, setNow] = useState(Date.now())
@@ -53,19 +54,65 @@ function GameTitle({ game }) {
   )
 }
 
-function EventList({ game }) {
+function EventList({ game, events }) {
   const now = useNow()
+  // Отметки «выполнено» и «скрыто до» для каждого события
+  const [marks, setMarks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(`marks-${game.id}`)) ?? {}
+    } catch {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem(`marks-${game.id}`, JSON.stringify(marks))
+  }, [game.id, marks])
+
+  const idOf = (event) => `${event.name}|${event.endsAt}`
+
+  function mark(event, changes) {
+    const id = idOf(event)
+    setMarks({ ...marks, [id]: { ...marks[id], ...changes } })
+  }
+
+  const hidden = events.filter((e) => marks[idOf(e)]?.hiddenUntil > now)
+  // Выполненные уезжают вниз
+  const visible = events
+    .filter((e) => !hidden.includes(e))
+    .sort((a, b) => Number(!!marks[idOf(a)]?.done) - Number(!!marks[idOf(b)]?.done))
 
   return (
     <article className="panel" style={{ '--game': game.color }}>
       <GameTitle game={game} />
-      {game.events.length === 0 && <p className="muted">Сейчас событий нет</p>}
+      {visible.length === 0 && <p className="muted">Сейчас событий нет</p>}
       <ul>
-        {game.events.map((event) => {
+        {visible.map((event) => {
           const left = new Date(event.endsAt) - now
+          const done = !!marks[idOf(event)]?.done
           return (
-            <li key={event.name}>
-              <span>{event.name}</span>
+            <li key={idOf(event)} className={done ? 'done' : ''}>
+              <button
+                type="button"
+                className="action"
+                aria-pressed={done}
+                title={done ? 'Вернуть в невыполненные' : 'Выполнено'}
+                onClick={() => mark(event, { done: !done })}
+              >
+                ✓
+              </button>
+              <button
+                type="button"
+                className="action"
+                title="Скрыть на 24 часа"
+                onClick={() => mark(event, { hiddenUntil: Date.now() + 86400000 })}
+              >
+                🕒
+              </button>
+              {event.image && (
+                <img className="event-image" src={event.image} alt="" referrerPolicy="no-referrer" />
+              )}
+              <span className="event-name">{event.name}</span>
               <span className={left < 48 * 3600000 ? 'time urgent' : 'time'}>
                 {formatLeft(left)}
               </span>
@@ -73,7 +120,52 @@ function EventList({ game }) {
           )
         })}
       </ul>
+      {hidden.length > 0 && (
+        <button
+          type="button"
+          className="action show-hidden"
+          onClick={() => {
+            const next = { ...marks }
+            hidden.forEach((e) => (next[idOf(e)] = { ...next[idOf(e)], hiddenUntil: 0 }))
+            setMarks(next)
+          }}
+        >
+          Показать скрытые ({hidden.length})
+        </button>
+      )}
     </article>
+  )
+}
+
+// Галочка «ежедневки сделаны». Хранит время ближайшего сброса.
+function DailyCheck({ gameId }) {
+  const key = `daily-${gameId}`
+  const now = useNow()
+  const [until, setUntil] = useState(() => Number(localStorage.getItem(key)))
+  const done = until > now
+
+  function toggle() {
+    // Часы по UTC: 03:00 = 06:00 GMT+3, для Endfield 09:00 = 12:00 GMT+3
+    const reset = new Date()
+    reset.setUTCHours(gameId === 'ake' ? 9 : 3, 0, 0, 0)
+    if (reset.getTime() <= Date.now()) reset.setUTCDate(reset.getUTCDate() + 1)
+
+    const next = done ? 0 : reset.getTime()
+    localStorage.setItem(key, next)
+    setUntil(next)
+  }
+
+  return (
+    <button
+      type="button"
+      className="daily"
+      aria-pressed={done}
+      aria-label="Ежедневки выполнены"
+      title="Ежедневки выполнены"
+      onClick={toggle}
+    >
+      ✓
+    </button>
   )
 }
 
@@ -99,6 +191,7 @@ function ResourceCard({ game }) {
 
   return (
     <article className="panel" style={{ '--game': game.color }}>
+      <DailyCheck gameId={game.id} />
       <GameTitle game={game} />
       <p className="muted">{resource.name}</p>
       <div className="amount">
@@ -125,16 +218,40 @@ function ResourceCard({ game }) {
 }
 
 function App() {
+  const [loaded, setLoaded] = useState({})
+  const now = useNow()
+
+  useEffect(() => {
+    fetch(import.meta.env.BASE_URL + 'events.json')
+      .then((response) => response.json())
+      .then(setLoaded)
+      .catch(() => console.warn('Не удалось загрузить events.json'))
+  }, [])
+
+  // Берём загруженные события, а если их нет — из data.js
+  function eventsFor(game) {
+    const regular = (routines[game.id] ?? []).map((task) => ({
+      name: task.name,
+      endsAt: nextReset(task.every, now),
+    }))
+    // Для игр без регулярных дел пока остаются примеры из data.js
+    const fallback = routines[game.id] ? [] : game.events
+
+    return [...regular, ...(loaded[game.id] ?? fallback)]
+      .filter((event) => !(event.startsAt > now) && new Date(event.endsAt) > now)
+      .sort((a, b) => new Date(a.endsAt) - new Date(b.endsAt))
+  }
+
   return (
     <main>
       <header>
         <h1>Game Dashboard</h1>
-        <p className="muted">Прототип: данные вымышленные</p>
+        <p className="muted">Silver Palace и значения ресурсов пока примеры</p>
       </header>
 
       <h2>События</h2>
       <section className="events">
-        {games.map((game) => <EventList key={game.id} game={game} />)}
+        {games.map((game) => <EventList key={game.id} game={game} events={eventsFor(game)} />)}
       </section>
 
       <h2>Ресурсы</h2>

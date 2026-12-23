@@ -1,0 +1,214 @@
+{
+  "gi": [
+    {
+      "name": "Исследование расхождений",
+      "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/50/A_Study_in_Divergence.png/revision/latest?cb=20261216075345",
+      "startsAt": 1797559200000,
+      "endsAt": 1798426799000
+    },
+    {
+      "name": "Театр «Воображариум»",
+      "image": "https://act-webstatic.hoyoverse.com/hk4e/e20200928calculate/item_icon/67c7f6c8/a862d7fc50ffe15c045de4f6799a357b.png",
+      "startsAt": 1796068800000,
+      "endsAt": 1798772399000
+    },
+    {
+      "name": "Витая Бездна",
+      "image": "https://act-webstatic.hoyoverse.com/hk4e/e20200928calculate/item_icon/67c7f6c8/a862d7fc50ffe15c045de4f6799a357b.png",
+      "startsAt": 1797364800000,
+      "endsAt": 1800068399000
+    },
+    {
+      "name": "Мрачный натиск",
+      "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/41/Stygian_Onslaught.png/revision/latest?cb=20250623040614",
+      "startsAt": 1797991200000,
+      "endsAt": 1800932399000
+    }
+  ],
+  "hsr": [
+    {
+      "name": "Упокоение навигатора",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1794798000000,
+      "endsAt": 1798452000000
+    },
+    {
+      "name": "Правдивый вымысел",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1796007600000,
+      "endsAt": 1799661600000
+    },
+    {
+      "name": "Планарный раскол",
+      "image": "https://static.wikia.nocookie.net/houkai-star-rail/images/9/91/Event_Planar_Fissure.png/revision/latest?cb=20260726044453",
+      "startsAt": 1799031600000,
+      "endsAt": 1800266399000
+    },
+    {
+      "name": "Эхо тьмы",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1797217200000,
+      "endsAt": 1800871200000
+    },
+    {
+      "name": "Подарок кометы",
+      "image": "https://static.wikia.nocookie.net/houkai-star-rail/images/8/86/Event_Gift_of_Odyssey_2023-06-07.png/revision/latest?cb=20240608125724",
+      "startsAt": 1797908400000,
+      "endsAt": 1801389599000
+    },
+    {
+      "name": "Смех и слёзы",
+      "image": null,
+      "startsAt": 1797980400000,
+      "endsAt": 1801432800000
+    },
+    {
+      "name": "Грёзы Двумернии",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1797822000000,
+      "endsAt": 1801450799000
+    },
+    {
+      "name": "Сдерживание по броску кубика",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1799838000000,
+      "endsAt": 1801450799000
+    },
+    {
+      "name": "Во всеоружии",
+      "image": null,
+      "startsAt": 1800448200000,
+      "endsAt": 1801450799000
+    },
+    {
+      "name": "Небесный воин",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1798426800000,
+      "endsAt": 1802080800000
+    },
+    {
+      "name": "Разрисованное царство смертных",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1799636400000,
+      "endsAt": 1803290400000
+    },
+    {
+      "name": "Лотос мира иного",
+      "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
+      "startsAt": 1800846000000,
+      "endsAt": 1804500000000
+    }
+  ],
+  "zzz": [
+    {
+      "name": "Оборона шиюй",
+      "image": null,
+      "startsAt": 1796932800000,
+      "endsAt": 1798167599000
+    },
+    {
+      "name": "Опасный штурм",
+      "image": null,
+      "startsAt": 1797537600000,
+      "endsAt": 1798772399000
+    },
+    {
+      "name": "Чай без церемоний!",
+      "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/51/Event_Speak_Your_Mind_Tea_Party%21.png/revision/latest?cb=20261207124211",
+      "startsAt": 1796781600000,
+      "endsAt": 1799031599000
+    },
+    {
+      "name": "Без места в титрах",
+      "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/39/Event_Lost_in_a_Theatrical_Dream.png/revision/latest?cb=20261201060000",
+      "startsAt": 1796090400000,
+      "endsAt": 1799722799000
+    },
+    {
+      "name": "Децибелы на максимум",
+      "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fc/Event_Operation_Maximum_Decibels.png/revision/latest?cb=20261221063823",
+      "startsAt": 1797991200000,
+      "endsAt": 1799722799000
+    },
+    {
+      "name": "Чик-Щёлк идёт по горячим следам!",
+      "image": null,
+      "startsAt": 1798768800000,
+      "endsAt": 1799722799000
+    },
+    {
+      "name": "Симулякры и аннигиляция",
+      "image": null,
+      "startsAt": 1792533600000,
+      "endsAt": 1799816399000
+    }
+  ],
+  "ake": [
+    {
+      "name": "Награды за вход «Странствия»",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-ceobe-signin.webp",
+      "startsAt": 1795579200000,
+      "endsAt": 1798045140000
+    },
+    {
+      "name": "Боевые учения Сеобе",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-ceobe-trial.webp",
+      "startsAt": 1795579200000,
+      "endsAt": 1798045140000
+    },
+    {
+      "name": "Строительство массива: залечить старые раны",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-array-construction.webp",
+      "startsAt": 1795579200000,
+      "endsAt": 1799272800000
+    },
+    {
+      "name": "Приветствие путника",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-marcher-gift.webp",
+      "startsAt": 1797393600000,
+      "endsAt": 1799272800000
+    },
+    {
+      "name": "Забавы «Счастливой редьки»",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-lucky-turnip.webp",
+      "startsAt": 1797393600000,
+      "endsAt": 1799272800000
+    },
+    {
+      "name": "Монументальное откровение: Тирания",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-monument-atrocity.webp",
+      "startsAt": 1796184000000,
+      "endsAt": 1798016400000
+    },
+    {
+      "name": "Грибы! Грибочки! Грибки!",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-fungi-intro.webp",
+      "startsAt": 1795579200000,
+      "endsAt": 1798045200000
+    },
+    {
+      "name": "Соревнования начинаются!",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-competition.webp",
+      "startsAt": 1797393600000,
+      "endsAt": 1799272800000
+    },
+    {
+      "name": "「分拣吧！管礼员」网页活动",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-gift-sorting.webp",
+      "startsAt": 1797998400000,
+      "endsAt": 1799272800000
+    },
+    {
+      "name": "「理智补给」第二期",
+      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-sanity.webp",
+      "startsAt": 1798660800000,
+      "endsAt": 1799312400000
+    },
+    {
+      "name": "下一版本预热签到活动",
+      "image": null,
+      "startsAt": 1799006400000,
+      "endsAt": 1799272800000
+    }
+  ]
+}
