@@ -7,6 +7,7 @@ function SyncButtons() {
   const [status, setStatus] = useState('')
   const [connected, setConnected] = useState(hasToken)
   const [conflict, setConflict] = useState(null)
+  const [open, setOpen] = useState(() => !hasToken()) // само, если не подключён
   const busy = useRef(false) // не запускаем две синхронизации сразу
   const paused = useRef(false) // ждём выбора пользователя
 
@@ -48,6 +49,7 @@ function SyncButtons() {
     try {
       await signIn()
       setConnected(true)
+      setOpen(false)
       await run()
     } catch (error) {
       setStatus(error.message)
@@ -67,11 +69,40 @@ function SyncButtons() {
 
   return (
     <div className="sync">
-      <span className="muted" role="status">{status}</span>
-      {!connected && (
-        <button type="button" className="action" onClick={connect}>
-          Подключить Google Drive
-        </button>
+      <button
+        type="button"
+        className={connected ? 'sync-toggle' : 'sync-toggle offline'}
+        aria-expanded={open}
+        aria-label="Синхронизация"
+        title="Синхронизация"
+        onClick={() => setOpen(!open)}
+      >
+        ☁
+      </button>
+
+      {open && !conflict && (
+        <div className="overlay" onClick={() => setOpen(false)}>
+          <div
+            className="dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Синхронизация"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3>Синхронизация с Google Drive</h3>
+            <p className="muted" role="status">
+              {status || (connected ? 'Подключён' : 'Подключи, чтобы данные совпадали на всех устройствах')}
+            </p>
+            {!connected && (
+              <button type="button" className="action" onClick={connect}>
+                Подключить
+              </button>
+            )}
+            <button type="button" className="action" onClick={() => setOpen(false)}>
+              {connected ? 'Закрыть' : 'Позже'}
+            </button>
+          </div>
+        </div>
       )}
 
       {conflict && (

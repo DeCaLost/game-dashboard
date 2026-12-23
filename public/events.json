@@ -175,12 +175,6 @@
       "endsAt": 1799272800000
     },
     {
-      "name": "Монументальное откровение: Тирания",
-      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-monument-atrocity.webp",
-      "startsAt": 1796184000000,
-      "endsAt": 1798016400000
-    },
-    {
       "name": "Грибы! Грибочки! Грибки!",
       "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-fungi-intro.webp",
       "startsAt": 1795579200000,
@@ -209,6 +203,18 @@
       "image": null,
       "startsAt": 1799006400000,
       "endsAt": 1799272800000
+    }
+  ],
+  "sp": [
+    {
+      "name": "«Собирая звезды в ночи»",
+      "image": "https://s.elementagames.com/official/image/20261209/33cab9172c3c41eba1a5173c41e60833.png",
+      "endsAt": 1800835140000
+    },
+    {
+      "name": "Ордер истины",
+      "image": "https://s.elementagames.com/official/image/20261210/7f5f2c120afc4f0eb6dfa8ad005b34db.png",
+      "endsAt": 1802829540000
     }
   ]
 }

@@ -76,4 +76,51 @@ try {
   console.warn(`Endfield не загрузился: ${error.message}`)
 }
 
+// Silver Palace: официальные новости. Срок достаём из текста новости.
+// Считаем, что европейский сервер живёт по UTC+1 (ещё не проверено)
+const SP_SERVER = '+01:00'
+const SP_API = 'https://silverpalace.elementagames.com/server/index.php/home'
+const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+
+// Последняя дата вида «4 января 2027 года 11:59» — это конец события
+function spEnd(html) {
+  const text = html.replace(/<[^>]*>|&nbsp;/g, ' ')
+  const pattern = new RegExp(`(\\d{1,2})\\s+(${months.join('|')})\\s+(\\d{4})[^\\d]{0,12}(\\d{1,2}):(\\d{2})`, 'g')
+  const last = [...text.matchAll(pattern)].at(-1)
+  if (!last) return 0
+
+  const [, day, month, year, hour, minute] = last
+  const two = (value) => String(value).padStart(2, '0')
+  return Date.parse(`${year}-${two(months.indexOf(month) + 1)}-${two(day)}T${two(hour)}:${minute}:00${SP_SERVER}`)
+}
+
+try {
+  const getJson = async (url) => {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`ошибка ${response.status}`)
+    return (await response.json()).data
+  }
+  const { list } = await getJson(`${SP_API}/news_list?lang=ru-ru&type=events&page=1&size=30`)
+  result.sp = []
+
+  for (const news of list) {
+    // Баннеры и наборы из магазина пропускаем
+    if (/баннер|набор/i.test(`${news.title} ${news.desc}`)) continue
+
+    const { content } = await getJson(`${SP_API}/news_detail?id=${news.id}`)
+    const endsAt = spEnd(content)
+    if (!endsAt) console.log(`sp: не нашёл срок в «${news.title}»`)
+    if (endsAt <= Date.now()) continue
+
+    result.sp.push({
+      name: news.title.replace(/^Описание события /, ''),
+      image: news.cover,
+      endsAt,
+    })
+  }
+  console.log(`sp: ${result.sp.length} событий`)
+} catch (error) {
+  console.warn(`Silver Palace не загрузился: ${error.message}`)
+}
+
 await writeFile('public/events.json', JSON.stringify(result, null, 2))

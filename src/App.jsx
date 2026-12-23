@@ -246,10 +246,10 @@ function App() {
 
   return (
     <main>
-      <SyncButtons />
       <header>
         <h1>Game Dashboard</h1>
         <p className="muted">Silver Palace и значения ресурсов пока примеры</p>
+        <SyncButtons />
       </header>
 
       <h2>События</h2>
