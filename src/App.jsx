@@ -310,7 +310,10 @@ function ResourceCard({ game }) {
 function App() {
   const [loaded, setLoaded] = useState({})
   const [tab, setTab] = useState('all')
-  const [hideDone, setHideDone] = useState(false)
+  const [hideDone, setHideDone] = useState(() => localStorage.getItem('view-hideDone') === 'true')
+  useEffect(() => {
+    localStorage.setItem('view-hideDone', hideDone)
+  }, [hideDone])
   const now = useNow()
 
   useEffect(() => {
