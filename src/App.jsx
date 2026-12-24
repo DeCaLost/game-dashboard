@@ -87,8 +87,14 @@ function AddTask({ onAdd }) {
 }
 
 function EventList({ game, events: gameEvents, tab, hideDone }) {
-  // Свёрнутость не сохраняется: после перезагрузки всё раскрыто
-  const [collapsed, setCollapsed] = useState(false)
+  // Свёрнутость запоминается на этом устройстве
+  const [collapsed, setCollapsed] = useState(
+    () => localStorage.getItem(`view-collapsed-${game.id}`) === 'true',
+  )
+
+  useEffect(() => {
+    localStorage.setItem(`view-collapsed-${game.id}`, collapsed)
+  }, [game.id, collapsed])
   const now = useNow()
   const [custom, setCustom] = useState(() => {
     try {

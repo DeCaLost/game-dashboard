@@ -27,16 +27,23 @@ function SyncButtons() {
 
   useEffect(() => {
     let ticks = 0
+    let lastTry = 0
     const check = () => {
       ticks += 1
       setConnected(hasToken())
-      // Свои изменения отправляем быстро, чужие проверяем раз в минуту
-      if (trackChanges() || ticks % 12 === 0) run()
+      const changed = trackChanges()
+      const { changedAt } = JSON.parse(localStorage.getItem('sync-meta'))
+      // Ждём 2,5 секунды тишины после последнего изменения
+      const ready = changed && Date.now() - changedAt > 2500 && Date.now() - lastTry > 5000
+      if (ready || ticks % 60 === 0) {
+        lastTry = Date.now()
+        run()
+      }
     }
     const onVisible = () => document.visibilityState === 'visible' && run()
 
     const first = setTimeout(run, 500)
-    const id = setInterval(check, 5000)
+    const id = setInterval(check, 500)
     document.addEventListener('visibilitychange', onVisible)
     return () => {
       clearTimeout(first)

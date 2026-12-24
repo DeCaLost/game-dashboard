@@ -12,7 +12,7 @@ export const games = [
     resource: { name: 'Заряд батареи', current: 240, max: 240, minutes: 6 },
     events: [{ name: 'Пример: сюжетное событие', endsAt: '2026-12-30T04:00:00+03:00' }] },
   { id: 'ake', icon: 'icons/AE.png', name: 'Arknights: Endfield', color: '#d6d95a',
-    resource: { name: 'Рассудок', current: 80, max: 200, minutes: 7 },
+    resource: { name: 'Рассудок', current: 80, max: 320, minutes: 7 },
     events: [{ name: 'Пример: ивент за вход', endsAt: '2026-12-23T23:00:00+03:00' }] },
   { id: 'sp', icon: 'icons/SP.png', name: 'Silver Palace', color: '#c7ccd6',
     resource: { name: 'Жизненная сила', current: 0, max: 240, minutes: 6 },

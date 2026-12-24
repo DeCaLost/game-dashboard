@@ -5,8 +5,8 @@ const FILE_NAME = 'dashboard.json'
 const PREFIXES = ['resource-', 'daily-', 'marks-', 'custom-']
 
 // Токен живёт около часа и переживает перезагрузку вкладки
-let token = sessionStorage.getItem('drive-token')
-let expiresAt = Number(sessionStorage.getItem('drive-expires'))
+let token = localStorage.getItem('drive-token')
+let expiresAt = Number(localStorage.getItem('drive-expires'))
 
 export const hasToken = () => Boolean(token) && Date.now() < expiresAt
 
@@ -20,6 +20,7 @@ function getToken() {
       .initTokenClient({
         client_id: CLIENT_ID,
         scope: SCOPE,
+        prompt: '', // не спрашивать аккаунт и разрешение каждый раз
         callback: (response) => {
           if (response.error) return reject(new Error(response.error))
           if (!window.google.accounts.oauth2.hasGrantedAllScopes(response, SCOPE)) {
@@ -27,8 +28,8 @@ function getToken() {
           }
           token = response.access_token
           expiresAt = Date.now() + (response.expires_in - 60) * 1000
-          sessionStorage.setItem('drive-token', token)
-          sessionStorage.setItem('drive-expires', expiresAt)
+          localStorage.setItem('drive-token', token)
+          localStorage.setItem('drive-expires', expiresAt)
           resolve(token)
         },
         error_callback: () => reject(new Error('Окно входа закрыто или заблокировано')),
