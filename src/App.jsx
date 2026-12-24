@@ -86,7 +86,9 @@ function AddTask({ onAdd }) {
   )
 }
 
-function EventList({ game, events: gameEvents, tab }) {
+function EventList({ game, events: gameEvents, tab, hideDone }) {
+  // Свёрнутость не сохраняется: после перезагрузки всё раскрыто
+  const [collapsed, setCollapsed] = useState(false)
   const now = useNow()
   const [custom, setCustom] = useState(() => {
     try {
@@ -134,12 +136,24 @@ function EventList({ game, events: gameEvents, tab }) {
   const hidden = events.filter((e) => marks[idOf(e)]?.hiddenUntil > now)
   // Выполненные уезжают вниз
   const visible = events
-    .filter((e) => !hidden.includes(e))
+    .filter((e) => !hidden.includes(e) && !(hideDone && marks[idOf(e)]?.done))
     .sort((a, b) => Number(!!marks[idOf(a)]?.done) - Number(!!marks[idOf(b)]?.done))
 
   return (
     <article className="panel" style={{ '--game': game.color }}>
-      <GameTitle game={game} />
+      <div className="card-head">
+        <GameTitle game={game} />
+        <button
+          type="button"
+          className="action collapse"
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? `Развернуть ${game.name}` : `Свернуть ${game.name}`}
+          onClick={() => setCollapsed(!collapsed)}
+        >
+          {collapsed ? '+' : '−'}
+        </button>
+      </div>
+      <div hidden={collapsed}>
       {visible.length === 0 && <p className="muted">Сейчас событий нет</p>}
       <ul>
         {visible.map((event) => {
@@ -208,6 +222,7 @@ function EventList({ game, events: gameEvents, tab }) {
           Показать скрытые ({hidden.length})
         </button>
       )}
+      </div>
     </article>
   )
 }
@@ -295,6 +310,7 @@ function ResourceCard({ game }) {
 function App() {
   const [loaded, setLoaded] = useState({})
   const [tab, setTab] = useState('all')
+  const [hideDone, setHideDone] = useState(false)
   const now = useNow()
 
   useEffect(() => {
@@ -324,7 +340,10 @@ function App() {
   return (
     <main>
       <header>
-        <h1>Game Dashboard</h1>
+        <h1 className="site-title">
+          <img src={import.meta.env.BASE_URL + 'amphoreus.png'} alt="" />
+          Amphoreus Terminal
+          </h1>
         <p className="muted">Трекер событий и ресурсов</p>
         <SyncButtons />
       </header>
@@ -338,9 +357,12 @@ function App() {
             </button>
           ),
         )}
+        <button type="button" className="hide-done" aria-pressed={hideDone} onClick={() => setHideDone(!hideDone)}>
+          {hideDone ? 'Показать выполненные' : 'Скрыть выполненные'}
+        </button>
       </nav>
       <section className="events">
-        {games.map((game) => <EventList key={game.id} game={game} events={eventsFor(game)} tab={tab} />)}
+        {games.map((game) => <EventList key={game.id} game={game} events={eventsFor(game)} tab={tab} hideDone={hideDone} />)}
       </section>
 
       <h2>Ресурсы</h2>

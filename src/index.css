@@ -262,3 +262,37 @@ li {
   padding: 8px 12px;
   font-size: 14px;
 }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-head h3 { margin: 0; }
+
+.card-head + div:not([hidden]) { margin-top: 8px; }
+
+.collapse {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.hide-done { margin-left: auto; }
+
+.events { align-items: start; }
+.site-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-title img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+header { align-items: center; }
