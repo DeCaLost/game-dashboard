@@ -296,3 +296,10 @@ li {
 }
 
 header { align-items: center; }
+.tabs .hide-done {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+  margin-left: auto;
+}

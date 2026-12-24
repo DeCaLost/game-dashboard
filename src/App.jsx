@@ -360,9 +360,20 @@ function App() {
             </button>
           ),
         )}
-        <button type="button" className="hide-done" aria-pressed={hideDone} onClick={() => setHideDone(!hideDone)}>
-          {hideDone ? 'Показать выполненные' : 'Скрыть выполненные'}
-        </button>
+        <button
+        type="button"
+        className="hide-done"
+        aria-pressed={hideDone}
+        aria-label="Скрыть выполненные"
+        title={hideDone ? 'Показать выполненные' : 'Скрыть выполненные'}
+        onClick={() => setHideDone(!hideDone)}
+        >
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    {hideDone && <path d="M3 3l18 18" />}
+  </svg>
+</button>
       </nav>
       <section className="events">
         {games.map((game) => <EventList key={game.id} game={game} events={eventsFor(game)} tab={tab} hideDone={hideDone} />)}
