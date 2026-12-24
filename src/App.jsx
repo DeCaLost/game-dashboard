@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { games } from './data.js'
-import { routines, nextReset } from './routines.js'
 import { manual } from './manual.js'
 import SyncButtons from './SyncButtons.jsx'
+import { routines, nextReset, art } from './routines.js'
 
 function useNow() {
   const [now, setNow] = useState(Date.now())
@@ -56,8 +56,61 @@ function GameTitle({ game }) {
   )
 }
 
-function EventList({ game, events }) {
+// Свои активности пользователя: форма добавления
+function AddTask({ onAdd }) {
+  const [name, setName] = useState('')
+  const [every, setEvery] = useState('day')
+
+  function add() {
+    if (!name.trim()) return
+    onAdd({ id: Date.now(), name: name.trim(), every })
+    setName('')
+  }
+
+  return (
+    <div className="add-task">
+      <input
+        value={name}
+        placeholder="Своя активность"
+        aria-label="Название активности"
+        onChange={(e) => setName(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && add()}
+      />
+      <select value={every} aria-label="Повтор" onChange={(e) => setEvery(e.target.value)}>
+        <option value="day">каждый день</option>
+        <option value="week">каждую неделю</option>
+        <option value="month">каждый месяц</option>
+      </select>
+      <button type="button" className="action" onClick={add} aria-label="Добавить">+</button>
+    </div>
+  )
+}
+
+function EventList({ game, events: gameEvents, tab }) {
   const now = useNow()
+  const [custom, setCustom] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(`custom-${game.id}`)) ?? []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem(`custom-${game.id}`, JSON.stringify(custom))
+  }, [game.id, custom])
+
+  // У Endfield сброс на 6 часов позже
+  const shift = game.id === 'ake' ? 6 * 3600000 : 0
+  const own = custom.map((task) => ({
+    name: task.name,
+    customId: task.id,
+    type: 'custom',
+    endsAt: nextReset(task.every, now - shift) + shift,
+  }))
+  const events = [...gameEvents, ...own]
+    .filter((e) => tab === 'all' || (e.type ?? 'events') === tab)
+    .sort((a, b) => new Date(a.endsAt) - new Date(b.endsAt))
   // Отметки «выполнено» и «скрыто до» для каждого события
   const [marks, setMarks] = useState(() => {
     try {
@@ -92,8 +145,15 @@ function EventList({ game, events }) {
         {visible.map((event) => {
           const left = new Date(event.endsAt) - now
           const done = !!marks[idOf(event)]?.done
+          const custom_art = art[event.name]
+          const icon = custom_art?.icon ? import.meta.env.BASE_URL + custom_art.icon : event.image
+          const bg = custom_art?.bg ? import.meta.env.BASE_URL + custom_art.bg : event.bg || icon
           return (
-            <li key={idOf(event)} className={done ? 'done' : ''}>
+            <li
+              key={idOf(event)}
+              className={done ? 'done' : ''}
+              style={bg ? { '--art': `url("${bg}")` } : undefined}
+            >
               <button
                 type="button"
                 className="action"
@@ -111,17 +171,30 @@ function EventList({ game, events }) {
               >
                 🕒
               </button>
-              {event.image && (
-                <img className="event-image" src={event.image} alt="" referrerPolicy="no-referrer" />
+              {icon && (
+                <img className="event-image" src={icon} alt="" referrerPolicy="no-referrer" />
               )}
               <span className="event-name">{event.name}</span>
               <span className={left < 48 * 3600000 ? 'time urgent' : 'time'}>
                 {formatLeft(left)}
               </span>
+              {event.customId && (
+                <button
+                  type="button"
+                  className="action"
+                  aria-label="Удалить активность"
+                  onClick={() => setCustom(custom.filter((t) => t.id !== event.customId))}
+                >
+                  ✕
+                </button>
+              )}
             </li>
           )
         })}
       </ul>
+      {(tab === 'all' || tab === 'custom') && (
+        <AddTask onAdd={(task) => setCustom([...custom, task])} />
+      )}
       {hidden.length > 0 && (
         <button
           type="button"
@@ -221,6 +294,7 @@ function ResourceCard({ game }) {
 
 function App() {
   const [loaded, setLoaded] = useState({})
+  const [tab, setTab] = useState('all')
   const now = useNow()
 
   useEffect(() => {
@@ -234,6 +308,9 @@ function App() {
   function eventsFor(game) {
     const regular = (routines[game.id] ?? []).map((task) => ({
       name: task.name,
+      type: 'regular',
+      image: task.icon && import.meta.env.BASE_URL + task.icon,
+      bg: task.bg && import.meta.env.BASE_URL + task.bg,
       endsAt: nextReset(task.every, now),
     }))
     // Для игр без регулярных дел пока остаются примеры из data.js
@@ -248,13 +325,22 @@ function App() {
     <main>
       <header>
         <h1>Game Dashboard</h1>
-        <p className="muted">Silver Palace и значения ресурсов пока примеры</p>
+        <p className="muted">Трекер событий и ресурсов</p>
         <SyncButtons />
       </header>
 
       <h2>События</h2>
+      <nav className="tabs">
+        {[['all', 'Все'], ['events', 'События'], ['regular', 'Регулярные'], ['custom', 'Свои']].map(
+          ([id, label]) => (
+            <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ),
+        )}
+      </nav>
       <section className="events">
-        {games.map((game) => <EventList key={game.id} game={game} events={eventsFor(game)} />)}
+        {games.map((game) => <EventList key={game.id} game={game} events={eventsFor(game)} tab={tab} />)}
       </section>
 
       <h2>Ресурсы</h2>

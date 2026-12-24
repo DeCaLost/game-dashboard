@@ -15,6 +15,6 @@ export const games = [
     resource: { name: 'Рассудок', current: 80, max: 200, minutes: 7 },
     events: [{ name: 'Пример: ивент за вход', endsAt: '2026-12-23T23:00:00+03:00' }] },
   { id: 'sp', icon: 'icons/SP.png', name: 'Silver Palace', color: '#c7ccd6',
-    resource: { name: 'Энергия (название уточнить)', current: 50, max: 200, minutes: 6 },
+    resource: { name: 'Жизненная сила', current: 0, max: 240, minutes: 6 },
     events: [] },
 ]

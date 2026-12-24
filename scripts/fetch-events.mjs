@@ -11,6 +11,14 @@ const sources = {
 // События чайника и похожие, которые не нужны (часть названия)
 const hidden = ['В пламени горна', "The Forge Realm's Temper"]
 
+// Названия эндгейма Star Rail по типу режима, а не по боссу
+const modes = {
+  ChallengeTypeBoss: 'Иллюзия конца',
+  ChallengeTypeStory: 'Чистый вымысел',
+  ChallengeTypeChasm: 'Зал забвения',
+  ChallengeTypePeak: 'Арбитраж аномалий',
+}
+
 const result = {}
 
 // Источники дают время азиатского сервера. На европейском те же «местные»
@@ -26,13 +34,15 @@ for (const [id, url] of Object.entries(sources)) {
   const response = await fetch(url)
   if (!response.ok) throw new Error(`${id}: ошибка ${response.status}`)
   const data = await response.json()
+  data.challenges?.forEach((c) => console.log(id, c.type_name, c.name))
 
   // Баннеры (data.banners) не берём
   result[id] = [...(data.events ?? []), ...(data.challenges ?? [])]
     .filter((item) => !hidden.some((part) => item.name.includes(part)))
     .filter((item) => item.end_time > 0) // 0 — срок неизвестен
     .map((item) => ({
-      name: item.type_name === 'ActTypeTower' ? 'Витая Бездна' : item.name,
+            name: modes[item.type_name]
+        ?? (item.type_name === 'ActTypeTower' ? 'Витая Бездна' : item.name),
       // Картинка события, а если её нет — значок главной награды
       image: item.image_url || item.special_reward?.icon || null,
       startsAt: item.start_time * 1000,
@@ -46,6 +56,9 @@ for (const [id, url] of Object.entries(sources)) {
 // Endfield: другой источник с названиями на китайском.
 // Переводы неофициальные, новые события можно дописывать сюда по их id.
 const titles = {
+  'mushroom-gift-sorting': 'Веб-событие «Сортируй, администратор!»',
+  'mushroom-sanity-second': '«Пополнение рассудка», этап 2',
+  'mushroom-next-version-warmup': 'Отметки перед следующей версией',
   'mushroom-monument-atrocity': 'Монументальное откровение: Тирания',
   'mushroom-ceobe-signin': 'Награды за вход «Странствия»',
   'mushroom-ceobe-trial': 'Боевые учения Сеобе',
@@ -58,14 +71,14 @@ const titles = {
 
 try {
   // limited — временные события, без баннеров и постоянного контента
-  const response = await fetch('https://ef-cal.mogujun.icu/api/v1/events?category=limited')
+  const response = await fetch('https://ef-cal.mogujun.icu/api/v1/events')
   if (!response.ok) throw new Error(`ошибка ${response.status}`)
   const { data } = await response.json()
 
   result.ake = data.events
-    .filter((item) => item.end)
+    .filter((item) => item.end && item.category === 'limited')
     .map((item) => ({
-      name: titles[item.id] ?? item.title,
+      name: item.title.includes('战争回响') ? 'Эхо войны' : titles[item.id] ?? item.title,
       image: item.image,
       startsAt: item.start ? Date.parse(item.start) : 0,
       endsAt: endfieldEnd(Date.parse(item.end)),

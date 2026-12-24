@@ -2,7 +2,7 @@
 const CLIENT_ID = '426990495348-98n7vmn1ghvocl3hvsmbi252a18foob8.apps.googleusercontent.com'
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata'
 const FILE_NAME = 'dashboard.json'
-const PREFIXES = ['resource-', 'daily-', 'marks-']
+const PREFIXES = ['resource-', 'daily-', 'marks-', 'custom-']
 
 // Токен живёт около часа и переживает перезагрузку вкладки
 let token = sessionStorage.getItem('drive-token')

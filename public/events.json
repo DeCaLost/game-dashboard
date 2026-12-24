@@ -27,13 +27,13 @@
   ],
   "hsr": [
     {
-      "name": "Упокоение навигатора",
+      "name": "Иллюзия конца",
       "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
       "startsAt": 1794798000000,
       "endsAt": 1798452000000
     },
     {
-      "name": "Правдивый вымысел",
+      "name": "Чистый вымысел",
       "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
       "startsAt": 1796007600000,
       "endsAt": 1799661600000
@@ -45,7 +45,7 @@
       "endsAt": 1800266399000
     },
     {
-      "name": "Эхо тьмы",
+      "name": "Зал забвения",
       "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
       "startsAt": 1797217200000,
       "endsAt": 1800871200000
@@ -57,7 +57,7 @@
       "endsAt": 1801389599000
     },
     {
-      "name": "Смех и слёзы",
+      "name": "Арбитраж аномалий",
       "image": null,
       "startsAt": 1797980400000,
       "endsAt": 1801432800000
@@ -81,19 +81,19 @@
       "endsAt": 1801450799000
     },
     {
-      "name": "Небесный воин",
+      "name": "Иллюзия конца",
       "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
       "startsAt": 1798426800000,
       "endsAt": 1802080800000
     },
     {
-      "name": "Разрисованное царство смертных",
+      "name": "Чистый вымысел",
       "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
       "startsAt": 1799636400000,
       "endsAt": 1803290400000
     },
     {
-      "name": "Лотос мира иного",
+      "name": "Зал забвения",
       "image": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b3cecb7323490b07c51073ca869f66b.png",
       "startsAt": 1800846000000,
       "endsAt": 1804500000000
@@ -145,18 +145,6 @@
   ],
   "ake": [
     {
-      "name": "Награды за вход «Странствия»",
-      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-ceobe-signin.webp",
-      "startsAt": 1795579200000,
-      "endsAt": 1798045140000
-    },
-    {
-      "name": "Боевые учения Сеобе",
-      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-ceobe-trial.webp",
-      "startsAt": 1795579200000,
-      "endsAt": 1798045140000
-    },
-    {
       "name": "Строительство массива: залечить старые раны",
       "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-array-construction.webp",
       "startsAt": 1795579200000,
@@ -175,31 +163,25 @@
       "endsAt": 1799272800000
     },
     {
-      "name": "Грибы! Грибочки! Грибки!",
-      "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-fungi-intro.webp",
-      "startsAt": 1795579200000,
-      "endsAt": 1798045200000
-    },
-    {
       "name": "Соревнования начинаются!",
       "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-competition.webp",
       "startsAt": 1797393600000,
       "endsAt": 1799272800000
     },
     {
-      "name": "「分拣吧！管礼员」网页活动",
+      "name": "Веб-событие «Сортируй, администратор!»",
       "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-gift-sorting.webp",
       "startsAt": 1797998400000,
       "endsAt": 1799272800000
     },
     {
-      "name": "「理智补给」第二期",
+      "name": "«Пополнение рассудка», этап 2",
       "image": "https://ef-cal.mogujun.icu/assets/events/mushroom-sanity.webp",
       "startsAt": 1798660800000,
       "endsAt": 1799312400000
     },
     {
-      "name": "下一版本预热签到活动",
+      "name": "Отметки перед следующей версией",
       "image": null,
       "startsAt": 1799006400000,
       "endsAt": 1799272800000

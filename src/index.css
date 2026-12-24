@@ -157,3 +157,108 @@ li.done .event-name {
   font-size: 20px;
   line-height: 1;
 }
+li {
+  padding-inline: 8px;
+  border-radius: 6px;
+  background-image:
+    linear-gradient(90deg, var(--panel) 45%, rgb(30 33 40 / 70%)),
+    var(--art, none);
+  background-size: cover;
+  background-position: center;
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+
+.tabs button, .add-task input, .add-task select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 4px 10px;
+}
+
+.tabs button[aria-pressed='true'] { border-color: #a79af0; }
+
+.add-task { display: flex; gap: 6px; margin-top: 8px; }
+
+.add-task input { flex: 1; min-width: 0; }
+.sync-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #3ddc97;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+
+.sync-toggle::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3ddc97;
+}
+
+.sync-toggle.offline { color: var(--urgent); }
+.sync-toggle.offline::after { background: var(--urgent); }
+
+.add-task {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.add-task input,
+.add-task select {
+  height: 32px;
+  background: var(--bg);
+}
+
+.add-task input:focus,
+.add-task select:focus {
+  outline: 2px solid var(--game);
+  outline-offset: -1px;
+}
+
+.add-task .action {
+  width: 32px;
+  font-size: 18px;
+  padding: 0;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 70%);
+}
+
+.dialog {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
+}
+
+.dialog .action {
+  padding: 8px 12px;
+  font-size: 14px;
+}
